@@ -22,13 +22,14 @@
   a { color:#6B4A9E; font-weight:600; }
   h2 { font-size:clamp(32px,4.4vw,54px); }
 
-  .top { display:flex; align-items:center; gap:16px; padding:14px var(--side); background:#C9AEEA; }
-  .top .icon { width:64px; }
-  .top .logo { width:min(430px,56vw); background:var(--cream); border:4px solid var(--deep); border-radius:6px; padding:14px 22px; }
-  .top .soon { margin-left:auto; font-weight:700; text-align:right; line-height:1.2; }
-  .hero { width:100%; height:min(72vh,56vw); object-fit:cover; object-position:50% 62%; border-block:5px solid var(--deep); }
+  .hero { min-height:78vh; display:flex; align-items:flex-end; justify-content:center; text-align:center; color:#fff; padding:40px 18px 56px; border-bottom:5px solid var(--deep);
+          background:linear-gradient(to bottom, rgba(58,42,30,0) 40%, rgba(58,42,30,.72)), url(img/pool-dive.jpg) center/cover; }
+  .hero .icon { width:110px; margin:0 auto; border-radius:50%; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+  .hero h1 { margin:12px auto 0; width:min(680px,88vw); background:var(--cream); border:4px solid var(--deep); border-radius:6px; padding:20px 28px; box-shadow:0 8px 24px rgba(58,42,30,.3); }
+  .hero h1 img { width:100%; }
+  .hero p { font-size:clamp(19px,2.6vw,24px); margin:16px auto 22px; max-width:640px; text-shadow:0 2px 10px rgba(0,0,0,.4); text-wrap:balance; }
   .intro { display:grid; grid-template-columns:1.35fr 1fr; gap:24px 64px; align-items:end; padding:44px var(--side) 72px; }
-  .intro h1 { font-size:clamp(38px,5.6vw,76px); }
+  .intro h2 { font-size:clamp(38px,5.6vw,76px); }
   .intro p { max-width:46ch; }
 
   /* the menu button from the game: square, dark outline, light bevel on top, dark bevel below, white outline when picked */
@@ -83,8 +84,6 @@
 
   @media (max-width:860px) {
     body { font-size:18px; }
-    .top .icon { width:48px; } .top { gap:10px; } .top .soon { font-size:16px; } .top .logo { width:50vw; padding:8px 12px; border-width:3px; }
-    .hero { height:62vw; object-position:30% 60%; }
     .intro, .more, .mode, .mode:nth-of-type(even) { grid-template-columns:1fr; }
     .intro { padding-block:28px 48px; }
     .dogs { grid-template-columns:repeat(3,1fr); }
@@ -97,15 +96,17 @@
 </style>
 </head>
 <body>
-<div class="top">
-  <img class="icon" src="img/icon-purple.png" alt="" width="256" height="256">
-  <img class="logo" src="img/logo-flat.png" alt="Platypug" width="1200" height="185">
-  <p class="soon">Coming soon to Steam</p>
-</div>
-<img class="hero" src="img/pool-dive.jpg" alt="A pug belly-flopping over the backyard pool while a pack of dogs watches from the grass" width="1920" height="1080">
+<header class="hero">
+  <div>
+    <img class="icon" src="img/icon-purple.png" alt="" width="256" height="256">
+    <h1><img src="img/logo-flat.png" alt="Platypug" width="1200" height="185"></h1>
+    <p>Pugs run. The purple platypus hunts. A cozy 3D party tag game for up to 12 friends, set in one very chaotic house and yard.</p>
+    <a class="btn" href="#play">Coming soon to Steam</a>
+  </div>
+</header>
 <main>
   <section class="intro">
-    <h1>One of you is the platypus. The rest of you are dogs.</h1>
+    <h2>One of you is the platypus. The rest of you are dogs.</h2>
     <p>Platypug is a 3D game of tag for up to 12 players, played all over one house and its yards. Hide under a blanket, climb the trellis to the attic, dig a hole to slow someone down, or dive in the pool and stay under.</p>
   </section>
 
@@ -206,7 +207,7 @@
     </div>
   </section>
 
-  <section class="end">
+  <section class="end" id="play">
     <div><h2>Platypug is coming to Steam for PC</h2>
     <p>Until then, the original 2D game, Platypug: Hide and Seek, is free to play in your browser.</p></div>
     <a class="btn" href="../">Play Hide and Seek</a>
