@@ -3,106 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Platypug: a 3D party tag game for PC</title>
-<meta name="description" content="Pugs run, the purple platypus hunts. A cozy 3D party tag game for up to 12 players: Classic tag, Keep Away, Zoomies races and Splash Battle. Coming to Steam.">
+<title>Platypug: a 3D tag game for PC</title>
+<meta name="description" content="One of you is the platypus. Everyone else is a dog, and running. A 3D tag game for up to 12 players, coming soon to Steam.">
 <meta property="og:title" content="Platypug">
-<meta property="og:description" content="A cozy 3D party tag game for up to 12 players. Coming to Steam.">
-<meta property="og:image" content="https://platypuggames.github.io/platypug/3d/img/shot3.jpg">
+<meta property="og:description" content="One of you is the platypus. Everyone else is a dog, and running. Coming soon to Steam.">
+<meta property="og:image" content="https://platypuggames.github.io/platypug/3d/img/pool-dive.jpg">
 <link rel="icon" type="image/png" href="img/icon-purple.png">
 <link href="../vendor/fonts.css" rel="stylesheet">
 <style>
-  :root { --bg:#FFF4E6; --panel:#fff; --ink:#3A2A1E; --soft:#8A6E5A; --outline:#24182F; --fill:#8A69B8; --hot:#A586D6; --hi:#C9B3EE; --lo:#563E7E; --lilac:#C9AEEA; }
+  :root { --cream:#FFF6E9; --ink:#2E1F45; --soft:#5E4F72; --deep:#563E7E; --fill:#8A69B8; --hot:#A586D6; --hi:#C9B3EE; --outline:#24182F; --yellow:#FFE27A; --side:clamp(18px,5vw,72px); }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Baloo 2','Fredoka',system-ui,sans-serif; font-size:18px; line-height:1.55; }
-  h1,h2,h3,.btn { font-family:'Fredoka','Baloo 2',sans-serif; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:'Baloo 2',system-ui,sans-serif; font-size:19px; line-height:1.5; }
+  h1,h2,h3,.btn,.name,.score { font-family:'Fredoka','Baloo 2',sans-serif; }
+  h1,h2,h3 { line-height:1.08; margin:0; text-wrap:balance; }
+  p { margin:0; }
+  img { display:block; max-width:100%; height:auto; }
   a { color:#6B4A9E; font-weight:600; }
-  .hero { position:relative; min-height:78vh; display:flex; align-items:flex-end; justify-content:center; text-align:center;
-          background:linear-gradient(to bottom, rgba(58,42,30,0) 40%, rgba(58,42,30,.72)), url(img/shot3.jpg) center/cover; color:#fff; padding:40px 18px 56px; }
-  .hero img.logo { width:110px; height:110px; border-radius:50%; box-shadow:0 6px 20px rgba(0,0,0,.25); }
-  .hero h1 { margin:12px auto 0; line-height:0; width:min(680px,88vw); background:var(--bg); border:4px solid var(--lo); border-radius:6px; padding:20px 26px 14px; box-shadow:0 8px 24px rgba(58,42,30,.3); }
-  .hero h1 img { width:100%; height:auto; }
-  .hero p { font-size:clamp(19px,2.6vw,24px); margin:16px auto 22px; max-width:640px; text-shadow:0 2px 10px rgba(0,0,0,.4); }
-  /* the game's menu button: square, dark outline, light top bevel, dark bottom bevel; white outline on hover */
-  .btn { display:inline-block; background:var(--fill); color:#FFF8EE; text-decoration:none; padding:13px 34px 15px; border:3px solid var(--outline); border-radius:2px;
-         box-shadow:inset 0 3px 0 var(--hi), inset 0 -4px 0 var(--lo); font-weight:700; font-size:21px; text-shadow:0 2px 0 #2E2140; }
+  h2 { font-size:clamp(32px,4.4vw,54px); }
+
+  .top { display:flex; align-items:center; gap:16px; padding:16px var(--side); }
+  .top .icon { width:64px; }
+  .top .logo { width:min(400px,56vw); }
+  .top .soon { margin-left:auto; font-weight:700; text-align:right; line-height:1.2; }
+  .hero { width:100%; height:min(72vh,56vw); object-fit:cover; object-position:50% 62%; border-block:5px solid var(--deep); }
+  .intro { display:grid; grid-template-columns:1.35fr 1fr; gap:24px 64px; align-items:end; padding:44px var(--side) 72px; }
+  .intro h1 { font-size:clamp(38px,5.6vw,76px); }
+  .intro p { max-width:46ch; }
+
+  /* the menu button from the game: square, dark outline, light bevel on top, dark bevel below, white outline when picked */
+  .btn { display:inline-block; background:var(--fill); color:#FFF8EE; text-decoration:none; padding:12px 30px 14px; border:3px solid var(--outline); border-radius:2px; cursor:pointer;
+         box-shadow:inset 0 3px 0 var(--hi), inset 0 -4px 0 var(--deep); font-weight:700; font-size:21px; text-shadow:0 2px 0 #2E2140; }
   .btn:hover, .btn:focus-visible { background:var(--hot); border-color:#fff; outline:2px solid var(--outline); }
-  main { max-width:1080px; margin:0 auto; padding:10px 18px 30px; }
-  section { margin:46px 0; }
-  h2 { font-size:34px; text-align:center; margin:0 0 18px; }
-  .lead { text-align:center; max-width:720px; margin:0 auto; color:var(--soft); }
-  .modes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
-  .card { background:var(--panel); border:3px solid var(--lilac); border-radius:5px; overflow:hidden; }
-  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
-  .card div { padding:14px 18px 18px; }
-  .card h3 { margin:0 0 4px; font-size:23px; }
-  .card p { margin:0; }
-  .feat { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; list-style:none; padding:0; margin:0; }
-  .feat li { background:var(--panel); border:3px solid var(--lilac); border-radius:5px; padding:12px 16px; }
-  .feat b { display:block; font-family:'Fredoka',sans-serif; font-size:20px; }
-  .gallery { display:grid; grid-template-columns:1fr; gap:12px; }
-  .gallery img { width:100%; border:3px solid var(--lilac); border-radius:5px; display:block; }
-  .cta { text-align:center; background:var(--panel); border:4px solid var(--lo); border-radius:6px; padding:30px 18px; }
-  @media (min-width:900px){ .gallery{grid-template-columns:1fr 1fr;} }
-  footer { text-align:center; color:var(--soft); font-size:16px; padding:10px 18px 40px; }
-  footer a { margin:0 6px; }
+
+  .tag { background:var(--deep); color:var(--cream); padding:60px var(--side) 64px; }
+  .tag header { display:flex; flex-wrap:wrap; align-items:end; gap:12px 40px; margin-bottom:28px; }
+  .tag h2 { margin-bottom:10px; }
+  .tag header p { max-width:50ch; }
+  .score { margin-left:auto; font-size:24px; font-weight:700; color:var(--yellow); display:flex; align-items:center; gap:18px; min-height:56px; }
+  .dogs { display:grid; grid-template-columns:repeat(6,1fr); gap:20px 12px; }
+  .dog { all:unset; box-sizing:border-box; cursor:pointer; display:grid; }
+  .pic { position:relative; overflow:hidden; border:4px solid var(--outline); border-radius:4px; }
+  .pic img { width:100%; }
+  .pic .plat { position:absolute; inset:0; visibility:hidden; }
+  .dog:hover .pic, .dog:focus-visible .pic { border-color:#fff; }
+  .dog[aria-pressed=true] .pic { border-color:var(--yellow); }
+  .dog[aria-pressed=true] .plat { visibility:visible; }
+  .name { font-size:23px; font-weight:700; line-height:1.1; margin-top:8px; }
+  .dog[aria-pressed=true] .name { color:var(--yellow); }
+  .breed { font-size:16px; line-height:1.3; color:#E4D8F5; }
+  @media (prefers-reduced-motion:no-preference) {
+    .dog.hit .pic { animation:squash .34s ease-out; }
+    @keyframes squash { 0% { transform:scale(1.12,.78); } 45% { transform:scale(.93,1.09); } 75% { transform:scale(1.03,.97); } 100% { transform:none; } }
+  }
+
+  .modes { padding:80px 0 30px; }
+  .modes h2 { padding:0 var(--side); margin-bottom:34px; }
+  .mode { display:grid; grid-template-columns:62fr 38fr; align-items:center; margin-bottom:44px; }
+  .mode img { width:100%; aspect-ratio:16/9; object-fit:cover; border:solid var(--deep); border-width:5px 5px 5px 0; border-radius:0 5px 5px 0; }
+  .mode div { padding:20px var(--side) 20px clamp(22px,4vw,60px); max-width:640px; }
+  .mode:nth-of-type(even) { grid-template-columns:38fr 62fr; }
+  .mode:nth-of-type(even) img { order:2; border-width:5px 0 5px 5px; border-radius:5px 0 0 5px; }
+  .mode:nth-of-type(even) div { padding:20px clamp(22px,4vw,60px) 20px var(--side); justify-self:end; }
+  .mode h3 { font-size:clamp(28px,3.2vw,42px); margin-bottom:12px; }
+  .win { margin-top:14px; }
+
+  .more { display:grid; grid-template-columns:1fr 1fr; gap:40px 72px; padding:50px var(--side) 80px; align-items:start; }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .shots img { border-radius:4px; }
+  .shots img:first-child { grid-column:1/-1; }
+  dl { margin:22px 0 0; }
+  dt { font-family:'Fredoka',sans-serif; font-weight:700; font-size:21px; }
+  dd { margin:0 0 14px; max-width:52ch; color:var(--soft); }
+
+  .end { border-top:5px solid var(--deep); padding:50px var(--side) 60px; display:flex; flex-wrap:wrap; gap:26px 60px; align-items:center; justify-content:space-between; }
+  .end h2 { font-size:clamp(28px,3.4vw,40px); margin-bottom:12px; }
+  .end p { max-width:54ch; }
+  footer { padding:0 var(--side) 40px; display:flex; flex-wrap:wrap; gap:6px 28px; font-size:17px; color:var(--soft); }
+
+  @media (max-width:860px) {
+    body { font-size:18px; }
+    .top .icon { width:48px; } .top { gap:10px; } .top .soon { font-size:16px; } .top .logo { width:46vw; }
+    .hero { height:62vw; object-position:30% 60%; }
+    .intro, .more, .mode, .mode:nth-of-type(even) { grid-template-columns:1fr; }
+    .intro { padding-block:28px 48px; }
+    .dogs { grid-template-columns:repeat(3,1fr); }
+    .name { font-size:20px; } .breed { font-size:14px; }
+    .score { margin-left:0; }
+    .modes { padding-top:54px; }
+    .mode img, .mode:nth-of-type(even) img { order:0; border-width:5px 0; border-radius:0; }
+    .mode div, .mode:nth-of-type(even) div { padding:18px var(--side) 10px; justify-self:start; }
+  }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div>
-    <img class="logo" src="img/icon-purple.png" alt="Platypug pug and platypus">
-    <h1><img src="img/logo.png" alt="Platypug" width="1200" height="186"></h1>
-    <p>Pugs run. The purple platypus hunts. A cozy 3D party tag game for up to 12 friends, set in one very chaotic house and yard.</p>
-    <a class="btn" id="steam" href="#play">Coming soon to Steam</a>
-  </div>
-</header>
+<div class="top">
+  <img class="icon" src="img/icon-purple.png" alt="" width="256" height="256">
+  <img class="logo" src="img/logo.png" alt="Platypug" width="1200" height="186">
+  <p class="soon">Coming soon to Steam</p>
+</div>
+<img class="hero" src="img/pool-dive.jpg" alt="A pug belly-flopping over the backyard pool while a pack of dogs watches from the grass" width="1920" height="1080">
 <main>
-  <section>
-    <h2>Run, hide, dive, steal</h2>
-    <p class="lead">Belly-slide under furniture, climb the trellis to the attic, dig through the doghouse tunnel and jump-dive out of trouble. Every room and corner of the yard is a chance to get away, or to get caught.</p>
+  <section class="intro">
+    <h1>One of you is the platypus. The rest of you are dogs.</h1>
+    <p>Platypug is a 3D game of tag for up to 12 players, played all over one house and its yards. Hide under a blanket, climb the trellis to the attic, dig a hole to slow someone down, or dive in the pool and stay under.</p>
   </section>
 
-  <section>
-    <h2>Game modes</h2>
-    <div class="modes">
-      <div class="card"><img src="img/shot2.jpg" alt="The platypus chasing dogs in the backyard" loading="lazy"><div><h3>Classic Platytag</h3><p>The purple platypus hunts. Every dog it tags turns into a platypus, until one survivor is left.</p></div></div>
-      <div class="card"><img src="img/shot1.jpg" alt="Dogs playing in the backyard by the swing set" loading="lazy"><div><h3>Keep Away</h3><p>Grab the tennis ball and keep it. The longer you hold it, the more you score, while everyone else chases you down.</p></div></div>
-      <div class="card"><img src="img/shot7.jpg" alt="A pug sliding down a race course" loading="lazy"><div><h3>Zoomies</h3><p>A race through the whole house and out the other side. Shortcuts, slides and the garage button are all fair game.</p></div></div>
-      <div class="card"><img src="img/shot5.jpg" alt="A dog flying over the rooftops" loading="lazy"><div><h3>Splash Battle</h3><p>Dogs vs platypuses across two mirrored houses, with water toys and gadgets. Everyone gets soaked, nobody gets hurt.</p></div></div>
+  <section class="tag" aria-labelledby="tag-h">
+    <header>
+      <div><h2 id="tag-h">Tag the dogs</h2>
+      <p>Each dog has its own platypus to turn into. You're the platypus now, so go on.</p></div>
+      <div class="score"><span id="score" aria-live="polite">12 dogs free</span><button class="btn" id="again" type="button" hidden>Let them go</button></div>
+    </header>
+    <div class="dogs">
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Bear the pug">
+        <span class="pic"><img src="img/dog00.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat00.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Bear</span><span class="breed">Pug</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Lola the black pug">
+        <span class="pic"><img src="img/dog01.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat01.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Lola</span><span class="breed">Black pug</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Honey the golden retriever">
+        <span class="pic"><img src="img/dog02.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat02.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Honey</span><span class="breed">Golden retriever</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Frankie the dachshund">
+        <span class="pic"><img src="img/dog03.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat03.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Frankie</span><span class="breed">Dachshund</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Mochi the shiba inu">
+        <span class="pic"><img src="img/dog04.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat04.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Mochi</span><span class="breed">Shiba inu</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Bijou the poodle">
+        <span class="pic"><img src="img/dog05.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat05.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Bijou</span><span class="breed">Poodle</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Domino the dalmatian">
+        <span class="pic"><img src="img/dog06.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat06.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Domino</span><span class="breed">Dalmatian</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Koda the husky">
+        <span class="pic"><img src="img/dog07.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat07.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Koda</span><span class="breed">Husky</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Ranger the german shepherd">
+        <span class="pic"><img src="img/dog08.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat08.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Ranger</span><span class="breed">German shepherd</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Brie the french bulldog">
+        <span class="pic"><img src="img/dog09.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat09.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Brie</span><span class="breed">French bulldog</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Barnaby the St. Bernard">
+        <span class="pic"><img src="img/dog10.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat10.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Barnaby</span><span class="breed">St. Bernard</span>
+      </button>
+      <button class="dog" type="button" aria-pressed="false" aria-label="Tag Mop the sheepdog">
+        <span class="pic"><img src="img/dog11.jpg" alt="" width="360" height="360"><img class="plat" src="img/plat11.jpg" alt="" width="360" height="360"></span>
+        <span class="name">Mop</span><span class="breed">Sheepdog</span>
+      </button>
     </div>
   </section>
 
-  <section>
-    <h2>Features</h2>
-    <ul class="feat">
-      <li><b>Up to 12 players</b>Party with friends on your local network. Online play on Steam is in the works.</li>
-      <li><b>Computer players</b>Fill out any match with bots at the difficulty you like.</li>
-      <li><b>Gauntlet</b>Every mode back to back, with a scoreboard at the end.</li>
-      <li><b>Lots of dogs</b>Pugs, Frenchies, Huskies, Dalmatians, Goldens and more.</li>
-      <li><b>Controller or keyboard</b>Fully remappable controls.</li>
-      <li><b>Family-friendly</b>No violence, no ads, no data collection.</li>
-    </ul>
+  <section class="modes">
+    <h2>Four ways to play</h2>
+    <article class="mode">
+      <img src="img/classic.jpg" alt="Two dogs that have been tagged and turned into platypuses chase another dog past the climbing frame" width="1400" height="788" loading="lazy">
+      <div><h3>Classic Platytag</h3><p>One player starts as the purple platypus and hunts the dogs. A tagged dog turns into a platypus and joins the hunt, so it keeps getting worse for whoever is left.</p><p class="win"><b>To win:</b> Dogs: stay free to the end. Platypuses: tag the most.</p></div>
+    </article>
+    <article class="mode">
+      <img src="img/keepaway.jpg" alt="A pug running out of the shed with a net" width="1400" height="788" loading="lazy">
+      <div><h3>Keep Away</h3><p>Whoever has the tennis ball wants to keep it. Touch them to steal it, or walk over a glowing pad to pick up a net, a jet pack, invisibility or a ghost costume that goes through walls.</p><p class="win"><b>To win:</b> Hold the ball the longest.</p></div>
+    </article>
+    <article class="mode">
+      <img src="img/zoomies.jpg" alt="A pug sliding down a slippery tiled chute on its bottom" width="1400" height="788" loading="lazy">
+      <div><h3>Zoomies</h3><p>A race through the house and a course dug out behind it. Hit every gate in order. In the garage you can press the button and wait for the door, or run for the attic window instead.</p><p class="win"><b>To win:</b> Finish first. The rest get 30 seconds after the winner.</p></div>
+    </article>
+    <article class="mode">
+      <img src="img/splash.jpg" alt="A shiba inu flying a jet pack over the street" width="1400" height="788" loading="lazy">
+      <div><h3>Splash Battle</h3><p>Dogs against platypuses with water blasters, across two houses. Jump in any pool to refill. In Capture the Flag, the flag is on the other team's doghouse roof.</p><p class="win"><b>To win:</b> Most splash-outs, or the most flags home.</p></div>
+    </article>
   </section>
 
-  <section>
-    <h2>Screenshots</h2>
-    <div class="gallery">
-      <img src="img/shot3.jpg" alt="Dogs gathered by the pool" loading="lazy">
-      <img src="img/shot6.jpg" alt="A view over the house and yard" loading="lazy">
-      <img src="img/shot4.jpg" alt="The platypus sneaking through the bedroom" loading="lazy">
-      <img src="img/shot2.jpg" alt="The platypus on the chase" loading="lazy">
+  <section class="more">
+    <div class="shots">
+      <img src="img/underwater.jpg" alt="A pug swimming along the bottom of the pool" width="1400" height="788" loading="lazy">
+      <img src="img/flowers.jpg" alt="A dog hidden among giant daisies in the flower bed" width="1000" height="563" loading="lazy">
+      <img src="img/crowd.jpg" alt="A pack of dogs in the backyard" width="1000" height="563" loading="lazy">
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <dl>
+        <dt>Players</dt><dd>Up to 12 on your local network. Online play through Steam is in the works.</dd>
+        <dt>On your own</dt><dd>Computer players fill the empty spots, and you choose how good they are.</dd>
+        <dt>Gauntlet</dt><dd>All four modes back to back, with one scoreboard at the end.</dd>
+        <dt>My Base</dt><dd>Your own lot to build on: walls, floors, furniture, a pool, tunnels. Then play tag on it.</dd>
+        <dt>Controls</dt><dd>Keyboard and mouse or a controller. You can change the buttons.</dd>
+        <dt>For families</dt><dd>Water blasters and tennis balls, and no ads.</dd>
+      </dl>
     </div>
   </section>
 
-  <section id="play" class="cta">
-    <h2>Wishlist it on Steam</h2>
-    <p class="lead">Platypug is coming to Steam for PC. Want something to play right now? Try the original 2D game, Platypug: Hide and Seek, in your browser.</p>
-    <p><a class="btn" href="../">Play Hide and Seek in your browser</a></p>
+  <section class="end">
+    <div><h2>Platypug is coming to Steam for PC</h2>
+    <p>Until then, the original 2D game, Platypug: Hide and Seek, is free to play in your browser.</p></div>
+    <a class="btn" href="../">Play Hide and Seek</a>
   </section>
 </main>
 <footer>
-  Made by a small family team.<br>
-  <a href="privacy.html">Privacy Policy</a> · <a href="mailto:platypugs@gmail.com">platypugs@gmail.com</a> · <a href="../">Platypug: Hide and Seek (browser)</a>
+  <span>Made by a small family team</span>
+  <a href="mailto:platypugs@gmail.com">platypugs@gmail.com</a>
+  <a href="privacy.html">Privacy policy</a>
 </footer>
+<script>
+(function () {
+  var dogs = [].slice.call(document.querySelectorAll('.dog')), score = document.getElementById('score'), again = document.getElementById('again');
+  function show() {
+    var free = dogs.filter(function (d) { return d.getAttribute('aria-pressed') !== 'true'; }).length;
+    score.textContent = free === 0 ? 'You caught everyone!' : free === 1 ? '1 dog free' : free + ' dogs free';
+    again.hidden = free !== 0;
+  }
+  dogs.forEach(function (d) {
+    d.addEventListener('click', function () {
+      d.setAttribute('aria-pressed', d.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      d.classList.remove('hit'); void d.offsetWidth; d.classList.add('hit');
+      show();
+    });
+  });
+  again.addEventListener('click', function () { dogs.forEach(function (d) { d.setAttribute('aria-pressed', 'false'); }); show(); dogs[0].focus(); });
+})();
+</script>
 </body>
 </html>
