@@ -154,6 +154,13 @@ The build submitted for App Store review was made from commit `5613b99`. When th
 
 ## 10. Open items
 
+- **Move Platytag online play off Firebase (agreed Dec 29 2026, not started).** Why: Firebase free plan = 100 connections and 10 GB/month (est. ~450 six-player rounds).
+  - Plan: the room creator's device hosts over WebRTC data channels (star: everyone connects to the host, which relays; it is already authoritative). A Cloudflare Worker + Durable Object handles the 4-letter codes and handshake only, and hands out short-lived Cloudflare TURN credentials for networks that block direct connections. No Firebase in the new version.
+  - Free limits: 100,000 Worker requests/day (est. ~30,000 joins/day), 1,000 GB/month relay. No secrets in this repo: the TURN key lives in the Worker's settings.
+  - Code: replace `createFirebaseNet()` in 09-platytag-net with an adapter that has the same members (join, setMe, peers, onChange, serverNow, ...). `serverNow()` then needs a clock synced to the host.
+  - Old app versions only know Firebase and can't share rooms with the new one: release web + app together, keep Firebase running until almost everyone has updated, then shut it off.
+  - Before launch: update privacy.html (Cloudflare instead of Firebase; players' devices connect directly, so they can see each other's IP addresses).
+  - Build on `dev` / the test site first. Needs from the owner: a free Cloudflare account.
 - Tag-triggered app builds (push tag `app-x.y.z` → Codemagic build) not set up yet.
 - Possible nickname bad-word filter if App Review asks.
 - Network payload reduction (send only changed fields in sendMe): discussed, on hold. Protocol-compatible with older app builds.
