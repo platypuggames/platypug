@@ -22,9 +22,9 @@
   a { color:#6B4A9E; font-weight:600; }
   h2 { font-size:clamp(32px,4.4vw,54px); }
 
-  .top { display:flex; align-items:center; gap:16px; padding:16px var(--side); }
+  .top { display:flex; align-items:center; gap:16px; padding:14px var(--side); background:#C9AEEA; }
   .top .icon { width:64px; }
-  .top .logo { width:min(400px,56vw); }
+  .top .logo { width:min(430px,56vw); background:var(--cream); border:4px solid var(--deep); border-radius:6px; padding:14px 22px; }
   .top .soon { margin-left:auto; font-weight:700; text-align:right; line-height:1.2; }
   .hero { width:100%; height:min(72vh,56vw); object-fit:cover; object-position:50% 62%; border-block:5px solid var(--deep); }
   .intro { display:grid; grid-template-columns:1.35fr 1fr; gap:24px 64px; align-items:end; padding:44px var(--side) 72px; }
@@ -83,7 +83,7 @@
 
   @media (max-width:860px) {
     body { font-size:18px; }
-    .top .icon { width:48px; } .top { gap:10px; } .top .soon { font-size:16px; } .top .logo { width:46vw; }
+    .top .icon { width:48px; } .top { gap:10px; } .top .soon { font-size:16px; } .top .logo { width:50vw; padding:8px 12px; border-width:3px; }
     .hero { height:62vw; object-position:30% 60%; }
     .intro, .more, .mode, .mode:nth-of-type(even) { grid-template-columns:1fr; }
     .intro { padding-block:28px 48px; }
@@ -99,7 +99,7 @@
 <body>
 <div class="top">
   <img class="icon" src="img/icon-purple.png" alt="" width="256" height="256">
-  <img class="logo" src="img/logo.png" alt="Platypug" width="1200" height="186">
+  <img class="logo" src="img/logo-flat.png" alt="Platypug" width="1200" height="185">
   <p class="soon">Coming soon to Steam</p>
 </div>
 <img class="hero" src="img/pool-dive.jpg" alt="A pug belly-flopping over the backyard pool while a pack of dogs watches from the grass" width="1920" height="1080">
