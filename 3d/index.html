@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platypug: a 3D party tag game for PC</title>
+<meta name="description" content="Pugs run, the purple platypus hunts. A cozy 3D party tag game for up to 12 players: Classic tag, Keep Away, Zoomies races and Splash Battle. Coming to Steam.">
+<meta property="og:title" content="Platypug">
+<meta property="og:description" content="A cozy 3D party tag game for up to 12 players. Coming to Steam.">
+<meta property="og:image" content="https://platypuggames.github.io/platypug/3d/img/shot3.jpg">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link href="../vendor/fonts.css" rel="stylesheet">
+<style>
+  :root { --bg:#FFF4E6; --panel:#fff; --ink:#3A2A1E; --soft:#8A6E5A; --accent:#FF7F9E; --purple:#9B7FD9; --line:#F1E1CF; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Baloo 2','Fredoka',system-ui,sans-serif; font-size:18px; line-height:1.55; }
+  h1,h2,h3,.btn { font-family:'Fredoka','Baloo 2',sans-serif; }
+  a { color:#D9467A; font-weight:600; }
+  .hero { position:relative; min-height:78vh; display:flex; align-items:flex-end; justify-content:center; text-align:center;
+          background:linear-gradient(to bottom, rgba(58,42,30,0) 40%, rgba(58,42,30,.72)), url(img/shot3.jpg) center/cover; color:#fff; padding:40px 18px 56px; }
+  .hero img.logo { width:110px; height:110px; border-radius:50%; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+  .hero h1 { font-size:clamp(44px,8vw,84px); margin:6px 0 0; line-height:1; text-shadow:0 4px 18px rgba(0,0,0,.35); }
+  .hero p { font-size:clamp(19px,2.6vw,24px); margin:10px auto 22px; max-width:640px; text-shadow:0 2px 10px rgba(0,0,0,.4); }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:14px 28px; border-radius:999px; font-weight:700; font-size:20px; box-shadow:0 6px 16px rgba(217,70,122,.35); }
+  .btn.alt { background:var(--purple); box-shadow:0 6px 16px rgba(110,80,180,.3); }
+  main { max-width:1080px; margin:0 auto; padding:10px 18px 30px; }
+  section { margin:46px 0; }
+  h2 { font-size:34px; text-align:center; margin:0 0 18px; }
+  .lead { text-align:center; max-width:720px; margin:0 auto; color:var(--soft); }
+  .modes { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--panel); border-radius:22px; box-shadow:0 6px 18px rgba(120,70,30,.10); overflow:hidden; }
+  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+  .card div { padding:14px 18px 18px; }
+  .card h3 { margin:0 0 4px; font-size:23px; }
+  .card p { margin:0; }
+  .feat { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; list-style:none; padding:0; margin:0; }
+  .feat li { background:var(--panel); border-radius:18px; padding:14px 18px; box-shadow:0 4px 12px rgba(120,70,30,.08); }
+  .feat b { display:block; font-family:'Fredoka',sans-serif; font-size:20px; }
+  .gallery { display:grid; grid-template-columns:1fr; gap:12px; }
+  .gallery img { width:100%; border-radius:16px; display:block; box-shadow:0 4px 12px rgba(120,70,30,.12); }
+  .cta { text-align:center; background:var(--panel); border-radius:28px; padding:30px 18px; box-shadow:0 6px 18px rgba(120,70,30,.10); }
+  @media (min-width:900px){ .gallery{grid-template-columns:1fr 1fr;} }
+  footer { text-align:center; color:var(--soft); font-size:16px; padding:10px 18px 40px; }
+  footer a { margin:0 6px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <img class="logo" src="img/icon.png" alt="Platypug pug and platypus">
+    <h1>Platypug</h1>
+    <p>Pugs run. The purple platypus hunts. A cozy 3D party tag game for up to 12 friends, set in one very chaotic house and yard.</p>
+    <a class="btn" id="steam" href="#play">Coming soon to Steam</a>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Run, hide, dive, steal</h2>
+    <p class="lead">Belly-slide under furniture, climb the trellis to the attic, dig through the doghouse tunnel and jump-dive out of trouble. Every room and corner of the yard is a chance to get away, or to get caught.</p>
+  </section>
+
+  <section>
+    <h2>Game modes</h2>
+    <div class="modes">
+      <div class="card"><img src="img/shot2.jpg" alt="The platypus chasing dogs in the backyard" loading="lazy"><div><h3>Classic Platytag</h3><p>The purple platypus hunts. Every dog it tags turns into a platypus, until one survivor is left.</p></div></div>
+      <div class="card"><img src="img/shot1.jpg" alt="Dogs playing in the backyard by the swing set" loading="lazy"><div><h3>Keep Away</h3><p>Grab the tennis ball and keep it. The longer you hold it, the more you score, while everyone else chases you down.</p></div></div>
+      <div class="card"><img src="img/shot7.jpg" alt="A pug sliding down a race course" loading="lazy"><div><h3>Zoomies</h3><p>A race through the whole house and out the other side. Shortcuts, slides and the garage button are all fair game.</p></div></div>
+      <div class="card"><img src="img/shot5.jpg" alt="A dog flying over the rooftops" loading="lazy"><div><h3>Splash Battle</h3><p>Dogs vs platypuses across two mirrored houses, with water toys and gadgets. Everyone gets soaked, nobody gets hurt.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <ul class="feat">
+      <li><b>Up to 12 players</b>Party with friends on your local network. Online play on Steam is in the works.</li>
+      <li><b>Computer players</b>Fill out any match with bots at the difficulty you like.</li>
+      <li><b>Gauntlet</b>Every mode back to back, with a scoreboard at the end.</li>
+      <li><b>Lots of dogs</b>Pugs, Frenchies, Huskies, Dalmatians, Goldens and more.</li>
+      <li><b>Controller or keyboard</b>Fully remappable controls.</li>
+      <li><b>Family-friendly</b>No violence, no ads, no data collection.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Screenshots</h2>
+    <div class="gallery">
+      <img src="img/shot3.jpg" alt="Dogs gathered by the pool" loading="lazy">
+      <img src="img/shot6.jpg" alt="A view over the house and yard" loading="lazy">
+      <img src="img/shot4.jpg" alt="The platypus sneaking through the bedroom" loading="lazy">
+      <img src="img/shot2.jpg" alt="The platypus on the chase" loading="lazy">
+    </div>
+  </section>
+
+  <section id="play" class="cta">
+    <h2>Wishlist it on Steam</h2>
+    <p class="lead">Platypug is coming to Steam for PC. Want something to play right now? Try the original 2D game, Platypug: Hide and Seek, in your browser.</p>
+    <p><a class="btn" href="../">Play Hide and Seek in your browser</a></p>
+  </section>
+</main>
+<footer>
+  Made by a small family team.<br>
+  <a href="privacy.html">Privacy Policy</a> · <a href="mailto:platypugs@gmail.com">platypugs@gmail.com</a> · <a href="../">Platypug: Hide and Seek (browser)</a>
+</footer>
+</body>
+</html>
